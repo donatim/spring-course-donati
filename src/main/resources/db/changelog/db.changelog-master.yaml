@@ -1,4 +1,4 @@
 databaseChangeLog:
   - include:
-    file: changes/001-create_customer.yaml
-    relativeToChangelogFile: true
+      file: changes/001-create_customer.yaml
+      relativeToChangelogFile: true
