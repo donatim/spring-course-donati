@@ -14,7 +14,7 @@ import java.util.concurrent.CompletableFuture;
 
 @Slf4j
 @RestController
-@RequestMapping("/api/catalog")
+@RequestMapping({"/api/catalog", "/api/catalog/products", "/api/products"})
 public class ProductController {
 
     private final ProductService service;
@@ -25,23 +25,23 @@ public class ProductController {
         this.productAsyncService = productAsyncService;
     }
 
-    @PostMapping("/admin/create")
+    @PostMapping({"", "/admin/create"})
     @ResponseStatus(HttpStatus.CREATED)
     public ProductResponse create(@Valid @RequestBody ProductRequest request) {
         return service.create(request);
     }
 
-    @GetMapping("/public/all")
+    @GetMapping({"", "/public/all"})
     public List<ProductResponse> findAll() {
         return service.findAll();
     }
 
-    @GetMapping("/user/{id}")
+    @GetMapping({"/{id}", "/user/{id}"})
     public ProductResponse findById(@PathVariable String id) {
         return service.findById(id);
     }
 
-    @GetMapping("/user/{id}/async")
+    @GetMapping({"/{id}/async", "/user/{id}/async"})
     public CompletableFuture<ProductResponse> findByIdAsync(@PathVariable String id) {
 
         log.info("CONTROLLER START - thread={}", Thread.currentThread().getName());
@@ -53,12 +53,12 @@ public class ProductController {
         return future;
     }
 
-    @PutMapping("/admin/update/{id}")
+    @PutMapping({"/{id}", "/admin/update/{id}"})
     public ProductResponse update(@PathVariable String id, @Valid @RequestBody ProductRequest request) {
         return service.update(id, request);
     }
 
-    @DeleteMapping("/admin/delete/{id}")
+    @DeleteMapping({"/{id}", "/admin/delete/{id}"})
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void delete(@PathVariable String id) {
         service.delete(id);

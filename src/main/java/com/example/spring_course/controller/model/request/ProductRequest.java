@@ -18,4 +18,14 @@ public record ProductRequest(
         String category,
         String brand,
         Map<String, Object> technicalDetails
-) {}
+) {
+    public ProductRequest(
+            String name,
+            String description,
+            BigDecimal price,
+            String category,
+            String brand
+    ) {
+        this(name, description, price, category, brand, null);
+    }
+}

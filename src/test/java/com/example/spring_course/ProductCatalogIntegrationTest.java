@@ -52,7 +52,7 @@ public class ProductCatalogIntegrationTest extends AbstractIntegrationTest {
                         false
                 ));
         ResponseEntity<String> response = restTemplate.postForEntity(
-                "/api/catalog/products",
+                "/api/catalog/products/admin/create",
                 request,
                 String.class
         );

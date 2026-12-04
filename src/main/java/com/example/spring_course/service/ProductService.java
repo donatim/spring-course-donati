@@ -64,6 +64,8 @@ public class ProductService {
         document.setDescription(request.description());
         document.setPrice(request.price());
         document.setCategory(request.category());
+        document.setBrand(request.brand());
+        document.setTechnicalDetails(request.technicalDetails());
         ProductDocument updated = repository.save(document);
         publishProductEvent(ProductEventType.UPDATED, updated);
 
